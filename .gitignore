@@ -1,0 +1,25 @@
+# Private: settings with access keys, and everybody's stories
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.db-shm
+*.db-wal
+secret.key
+keys.enc
+
+# Generated
+node_modules/
+demo/
+desktop/app/
+desktop/dist/
+*.zip
+*.log
+
+.DS_Store
+.idea/
+.vscode/
+*.sqlite*
+*.pem
+__pycache__/

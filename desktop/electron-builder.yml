@@ -1,0 +1,61 @@
+# How the program is packed. Run "npm run dist" in this folder on a Mac for
+# macOS and on Windows for Windows; GitHub does both for every new version.
+
+appId: app.federwerk.desktop
+productName: Federwerk
+copyright: MIT License
+directories:
+  app: app
+  output: dist
+  buildResources: build
+electronLanguages: [de, en, en-US, en-GB, en_GB]
+
+# The program never looks for updates, so there is nothing to publish from here
+publish: null
+
+# SQLite comes ready-made for every system, so nothing has to be compiled.
+# The files for all other systems are left out (see below).
+npmRebuild: false
+files:
+  - '**/*'
+  - '!node_modules/better-sqlite3/{deps,src}/**'
+asarUnpack:
+  - '**/*.node'
+
+mac:
+  files: ['!node_modules/better-sqlite3/prebuilds/!(darwin-${arch}).node']
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  artifactName: Federwerk-${version}-mac-${arch}.${ext}
+  # A free signature made on the spot. Without any, Macs with Apple chips call
+  # the program damaged. A paid one would only spare people one click.
+  identity: '-'
+  hardenedRuntime: false
+  # Every Electron program carries these texts, here in both languages. Federwerk
+  # needs none of it. The last one only matters to people with an AI of their own.
+  extendInfo:
+    NSCameraUsageDescription: Federwerk does not use the camera. Federwerk benutzt keine Kamera.
+    NSMicrophoneUsageDescription: Federwerk does not use the microphone. Federwerk benutzt kein Mikrofon.
+    NSAudioCaptureUsageDescription: Federwerk does not record anything. Federwerk nimmt nichts auf.
+    NSBluetoothAlwaysUsageDescription: Federwerk does not use Bluetooth. Federwerk benutzt kein Bluetooth.
+    NSBluetoothPeripheralUsageDescription: Federwerk does not use Bluetooth. Federwerk benutzt kein Bluetooth.
+    NSLocalNetworkUsageDescription: Only needed if your AI runs on another device in your network. Nur nötig, wenn deine KI auf einem anderen Gerät in deinem Netz läuft.
+
+win:
+  files: ['!node_modules/better-sqlite3/prebuilds/!(win32-${arch}).node']
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: Federwerk-${version}-windows-${arch}.${ext}
+
+nsis:
+  oneClick: true
+  perMachine: false
+  deleteAppDataOnUninstall: false
+
+# Not offered for download, but handy for trying things out: npx electron-builder --linux dir
+linux:
+  files: ['!node_modules/better-sqlite3/prebuilds/!(linux-${arch}).node']
+  category: Office

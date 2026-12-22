@@ -1,0 +1,71 @@
+# Builds the program for macOS and Windows. A tag such as v1.2.0 also creates
+# a release with the downloads. A run by hand only keeps them with the run.
+name: Program
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: macOS, os: macos-latest }
+          - { name: Windows, os: windows-latest }
+    defaults:
+      run:
+        shell: bash
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - name: Compare tag and version
+        if: github.ref_type == 'tag'
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm ci
+      - name: Build
+        run: npm run dist
+      - name: Check the signature
+        if: runner.os == 'macOS'
+        run: for app in dist/mac*/Federwerk.app; do codesign --verify --deep --strict --verbose=2 "$app"; done
+      - name: Start it once, without contact to the internet
+        run: npm run check
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            desktop/dist/*.dmg
+            desktop/dist/*.exe
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node desktop/release-notes.js "$GITHUB_REF_NAME" > notes.md
+          (cd files && sha256sum -- * > SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" files/* --title "Federwerk ${GITHUB_REF_NAME#v}" --notes-file notes.md

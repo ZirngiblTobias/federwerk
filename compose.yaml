@@ -1,0 +1,39 @@
+services:
+  federwerk:
+    build: .
+    image: federwerk
+    container_name: federwerk
+    restart: unless-stopped
+    ports:
+      - "${BIND_IP:-0.0.0.0}:${APP_PORT:-3005}:3000"
+    environment:
+      APP_TIMEZONE: ${APP_TIMEZONE:-Europe/Berlin}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      BACKUP_KEEP: ${BACKUP_KEEP:-7}
+      SECRET_KEY: ${SECRET_KEY:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_SYNC_MINUTES: ${GOOGLE_SYNC_MINUTES:-5}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_PER_HOUR: ${AI_PER_HOUR:-60}
+    volumes:
+      - data:/data
+    # Lets AI_BASE_URL point to a model on the same machine
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # The app writes to /data only
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:
+    name: ${DATA_VOLUME:-federwerk_data}

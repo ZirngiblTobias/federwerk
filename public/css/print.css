@@ -1,0 +1,54 @@
+/* What goes to the printer or into a PDF: manuscript and story bible.
+   #print is filled just before printing (js/export.js). */
+
+@page { size: A4; margin: 24mm 22mm 24mm; @bottom-center { content: counter(page); font: 10pt Vollkorn, Georgia, serif; color: #555; } }
+@page title { @bottom-center { content: none; } }
+@page book { size: 135mm 210mm; margin: 19mm 17mm 21mm 18mm; @bottom-center { content: counter(page); font: 9pt Vollkorn, Georgia, serif; } }
+@page booktitle { size: 135mm 210mm; margin: 19mm 17mm; @bottom-center { content: none; } }
+@page norm { size: A4; margin: 28mm 27mm 30mm 30mm; @top-right { content: counter(page); font: 12pt "Courier New", Courier, monospace; } @bottom-center { content: none; } }
+@page normtitle { size: A4; margin: 28mm 27mm 30mm 30mm; @bottom-center { content: none; } }
+
+html, body { display: block; height: auto !important; min-height: 0; overflow: visible !important; margin: 0; background: #fff !important; color: #000; color-scheme: light; }
+body > :not(#print) { display: none !important; }
+#print { display: block; color: #000; }
+#print * { box-sizing: border-box; }
+.p-doc :is(h1, h2, h3, h4, p, dl, dd) { margin: 0; }
+#print p { white-space: pre-wrap; }
+
+/* ---- a page like in a book ---- */
+.p-doc.p-book { page: book; font: 400 10.6pt/1.42 Vollkorn, Georgia, "Times New Roman", serif; hyphens: auto; text-align: justify; hanging-punctuation: first allow-end; }
+.p-doc.p-book .p-title { page: booktitle; break-after: page; display: grid; align-content: center; justify-items: center; gap: 5mm; min-height: 160mm; text-align: center; hyphens: manual; }
+.p-doc.p-book .p-title h1 { font: 800 25pt/1.12 Vollkorn, Georgia, serif; text-wrap: balance; }
+.p-doc .p-by { font-size: 13pt; } .p-doc .p-meta { color: #444; font-style: italic; }
+.p-doc.p-book .p-ch { break-before: page; }
+.p-doc.p-book h2 { font: 800 17pt/1.15 Vollkorn, Georgia, serif; text-align: center; hyphens: manual; text-wrap: balance; padding: 17mm 0 11mm; break-after: avoid; }
+.p-doc.p-book h2 small { display: block; font: 400 10.5pt/1.3 Vollkorn, Georgia, serif; margin-bottom: 2mm; }
+.p-doc.p-book h3 { font: 700 11.5pt/1.3 Vollkorn, Georgia, serif; text-align: left; margin: 7mm 0 2mm; break-after: avoid; }
+.p-doc.p-book p { orphans: 2; widows: 2; }
+.p-doc.p-book p + p { text-indent: 5mm; }
+.p-doc .sb { text-align: center !important; text-indent: 0 !important; margin: 1em 0 !important; letter-spacing: .5em; break-after: avoid; } .p-doc .sb + p { text-indent: 0 !important; }
+.p-doc .p-plan { color: #666; font-style: italic; text-indent: 0 !important; }
+
+/* ---- the standard page: 30 lines of 60 characters ---- */
+.p-doc.p-norm { page: norm; font: 400 12pt/22.5pt "Courier New", Courier, "Liberation Mono", monospace; width: 60ch; }
+.p-doc.p-norm .p-title { page: normtitle; break-after: page; display: grid; align-content: center; gap: 22.5pt; min-height: 200mm; }
+.p-doc.p-norm .p-title h1 { font: inherit; font-weight: 700; } .p-doc.p-norm .p-by { font-size: inherit; } .p-doc.p-norm .p-meta { font-style: normal; color: #000; }
+.p-doc.p-norm .p-ch { break-before: page; }
+.p-doc.p-norm :is(h2, h3) { font: inherit; font-weight: 700; padding-bottom: 22.5pt; break-after: avoid; } .p-doc.p-norm h2 small { display: block; font: inherit; }
+.p-doc.p-norm h3 { padding-top: 22.5pt; }
+.p-doc.p-norm p { orphans: 1; widows: 1; }
+.p-doc.p-norm p + p { text-indent: 3ch; }
+.p-doc.p-norm .sb { margin: 22.5pt 0 !important; }
+
+/* ---- story bible ---- */
+.p-doc.p-bible { font: 500 10.5pt/1.42 "Alegreya Sans", "Segoe UI", sans-serif; }
+.p-bible .p-head { padding-bottom: 7mm; border-bottom: .6mm solid #d6273c; } .p-bible h1 { font: 800 27pt/1.1 Vollkorn, Georgia, serif; } .p-bible .p-head .p-meta { margin-top: 1.5mm; } .p-bible .p-lead { font: 400 13pt/1.4 Vollkorn, Georgia, serif; margin-top: 4mm !important; }
+.p-bible h2 { font: 800 18pt/1.15 Vollkorn, Georgia, serif; margin: 10mm 0 4mm !important; break-after: avoid; }
+/* A block with room for the picture instead of a grid: Chrome only keeps blocks together on a page */
+.p-bible article { position: relative; padding: 4mm 0 4mm 26mm; border-top: .2mm solid #ccc; break-inside: avoid; }
+.p-bible article:has(.p-pic) { min-height: 29mm; } .p-bible article:not(:has(.p-pic)) { padding-left: 0; }
+.p-bible .p-pic :is(svg, img) { width: 21mm; height: 21mm; border-radius: 50%; display: block; }
+.p-bible .p-pic { position: absolute; left: 0; top: 4mm; } .p-bible h3 { font: 800 13.5pt/1.2 Vollkorn, Georgia, serif; break-after: avoid; } .p-bible h3 small, .p-bible h4 small { font: 500 9.5pt "Alegreya Sans", sans-serif; color: #555; margin-left: 2.5mm; }
+.p-bible h4 { font: 800 10.5pt/1.3 "Alegreya Sans", sans-serif; margin: 3mm 0 .5mm !important; break-after: avoid; }
+.p-bible .p-text > p { margin-top: 1mm; }
+.p-bible dl { display: grid; grid-template-columns: 37mm minmax(0, 1fr); gap: .8mm 4mm; margin-top: 2mm; } .p-bible dt { color: #555; } .p-bible dl > * { break-inside: avoid; }

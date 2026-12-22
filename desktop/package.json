@@ -1,0 +1,24 @@
+{
+  "name": "federwerk-desktop",
+  "productName": "Federwerk",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Federwerk as a program for macOS and Windows: one window, no login, all data in a folder on this computer.",
+  "author": "Tobi",
+  "license": "MIT",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "app": "node stage.js && electron-builder --dir --publish never && node open.js",
+    "dist": "node stage.js && electron-builder --publish never",
+    "check": "node check.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}

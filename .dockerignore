@@ -1,0 +1,8 @@
+*
+!package.json
+!package-lock.json
+!.npmrc
+!server.js
+!src
+!scripts
+!public

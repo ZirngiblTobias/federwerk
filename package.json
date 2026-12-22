@@ -1,0 +1,31 @@
+{
+  "name": "federwerk",
+  "version": "1.2.0",
+  "private": true,
+  "description": "For authors, from the first idea to the finished manuscript: characters, places, scenes, the threads between them and an editor for the text. Self-hosted or as a program, in English and German.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js",
+    "lint": "eslint .",
+    "texts": "node scripts/texts.js",
+    "backup": "node scripts/backup.js",
+    "reset-password": "node scripts/reset-password.js",
+    "handbook": "node scripts/build-handbook.js",
+    "build:demo": "node scripts/build-demo.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  }
+}
